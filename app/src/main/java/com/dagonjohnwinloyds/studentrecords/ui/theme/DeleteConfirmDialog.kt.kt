@@ -1,8 +1,11 @@
 package com.dagonjohnwinloyds.studentrecords.ui
 
-
-
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun DeleteConfirmDialog(
@@ -10,5 +13,29 @@ fun DeleteConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    // TODO: Member 5 - AlertDialog
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Delete student?") },
+        text = { Text("Delete $studentName? This cannot be undone.") },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text("Delete", color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun DeleteConfirmDialogPreview() {
+    DeleteConfirmDialog(
+        studentName = "Juan Dela Cruz",
+        onConfirm = {},
+        onDismiss = {}
+    )
 }
